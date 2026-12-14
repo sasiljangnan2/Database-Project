@@ -153,14 +153,6 @@ small,
   gap: 16px;
 }
 
-.demo-banner {
-  padding: 8px 16px;
-  background: #eaf2fc;
-  color: #55718f;
-  text-align: center;
-  font-size: 12px;
-}
-
 .main-container {
   max-width: 1200px;
   min-height: calc(100vh - 240px);
@@ -1090,7 +1082,6 @@ small,
 
 @media print {
   .site-header,
-  .demo-banner,
   .site-footer,
   .steps,
   .page-heading,
