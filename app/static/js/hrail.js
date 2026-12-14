@@ -300,7 +300,7 @@ function isOccupied(train, seatClass, seat, query = state.search) {
 
   if (mockOccupied) return true;
 
-  // 이 페이지에서 만든 체험 예약만 좌석 현황에 반영한다.
+  // 이 페이지에서 만든 예약만 좌석 현황에 반영한다.
   return state.bookings.some((booking) => {
     if (!["pending", "issued", "partial"].includes(booking.status)) {
       return false;
@@ -395,7 +395,7 @@ function homeView() {
           HRAIL과 함께하는<br>
           더 빠르고 편리한 여행
         </h1>
-        <p>출발역과 도착역을 골라 열차 예매를 체험해 보세요.</p>
+        <p>출발역과 도착역을 선택하고 원하는 열차를 예매하세요.</p>
       </div>
     </section>
 
@@ -458,7 +458,7 @@ function homeView() {
       <article class="panel feature-card">
         <div class="feature-icon">↗</div>
         <h2>열차 검색</h2>
-        <p>출발역과 도착역, 날짜에 맞는 예시 운행과 운임을 확인하세요.</p>
+        <p>출발역과 도착역, 날짜에 맞는 운행과 운임을 확인하세요.</p>
       </article>
 
       <article class="panel feature-card">
@@ -469,8 +469,8 @@ function homeView() {
 
       <article class="panel feature-card">
         <div class="feature-icon">✓</div>
-        <h2>체험 내역</h2>
-        <p>모의 결제, 승차권 확인, 좌석별 환불을 체험하세요.</p>
+        <h2>예약 내역</h2>
+        <p>예약한 승차권과 결제·환불 상태를 확인하세요.</p>
       </article>
     </section>
   `;
@@ -863,7 +863,7 @@ function confirmView() {
 
   return `
     ${steps(2)}
-    ${heading("체험 예약 확인")}
+    ${heading("예약 확인")}
 
     <section class="panel">
       <div class="two-column">
@@ -889,7 +889,7 @@ function confirmView() {
           ])}
 
           <div class="notice mt-4">
-            체험 좌석은 최대 10분간 확보됩니다. 열차 출발 시각이 더 이르면 출발 시각까지 결제할 수 있습니다.
+            선택한 좌석은 최대 10분간 확보됩니다. 열차 출발 시각이 더 이르면 출발 시각까지 결제할 수 있습니다.
           </div>
         </div>
       </div>
@@ -908,7 +908,7 @@ function confirmView() {
           class="btn-primary"
           data-action="reserve"
         >
-          체험 예약하기
+          예약하기
         </button>
       </div>
     </section>
@@ -924,17 +924,17 @@ function paymentView() {
 
   if (!booking || booking.status !== "pending") {
     return `
-      ${heading("모의 결제")}
+      ${heading("결제")}
       <section class="panel">
-        <p>${booking?.status === "expired" ? "결제 기한이 지났습니다." : "결제할 체험 예약이 없습니다."}</p>
-        <button type="button" class="btn-secondary" data-action="bookings">체험 내역으로</button>
+        <p>${booking?.status === "expired" ? "결제 기한이 지났습니다." : "결제할 예약이 없습니다."}</p>
+        <button type="button" class="btn-secondary" data-action="bookings">예약 내역으로</button>
       </section>
     `;
   }
 
   return `
     ${steps(3)}
-    ${heading("모의 결제", "결제 수단을 선택하면 체험 승차권이 발권됩니다.")}
+    ${heading("결제", "실제 금액이 청구되지 않는 모의 결제입니다.")}
 
     <form id="payment-form">
       <div class="two-column">
@@ -1011,7 +1011,7 @@ function completeView() {
   const booking = currentBooking();
 
   if (!booking || !["issued", "partial", "refunded"].includes(booking.status)) {
-    return `${heading("체험 승차권")}<div class="panel">발급된 체험 승차권이 없습니다.</div>`;
+    return `${heading("승차권")}<div class="panel">발급된 승차권이 없습니다.</div>`;
   }
 
   return `
@@ -1020,7 +1020,7 @@ function completeView() {
     <div class="two-column">
       <section class="success-section">
         <div class="success-icon">✓</div>
-        <h1>체험 승차권</h1>
+        <h1>승차권</h1>
         <p class="muted">선택한 좌석별 승차권과 환불 상태를 확인하세요.</p>
 
         <div class="button-row" style="justify-content:center">
@@ -1029,7 +1029,7 @@ function completeView() {
             type="button"
             data-action="bookings"
           >
-            체험 내역
+            예약 내역
           </button>
 
           <button
@@ -1043,7 +1043,7 @@ function completeView() {
       </section>
 
       <article class="panel ticket">
-        <div class="ticket-header">HRAIL · 체험 승차권</div>
+        <div class="ticket-header">HRAIL · 승차권</div>
 
         <div class="ticket-body">
           <div class="d-flex justify-content-between align-items-center">
@@ -1098,7 +1098,7 @@ function sidebar(active) {
         class="${active === "bookings" ? "active" : ""}"
         data-action="bookings"
       >
-        체험 내역
+        예약 내역
       </button>
 
       <button
@@ -1246,7 +1246,7 @@ function bookingsView() {
   );
 
   return `
-    ${heading("체험 내역", "이 페이지에서 만든 예매 체험 기록입니다. 새로고침하면 기록이 초기화됩니다.")}
+    ${heading("예약 내역", "예약한 승차권의 결제 및 환불 상태를 확인하세요.")}
 
     <div class="mypage-layout">
       ${sidebar("bookings")}
@@ -1269,13 +1269,13 @@ function bookingsView() {
 
         ${filtered.length ? filtered.map(bookingCard).join("") : `
           <div class="empty-state">
-            <h3>해당하는 체험 예약이 없습니다.</h3>
+            <h3>해당하는 예약이 없습니다.</h3>
             <button
               type="button"
               class="btn-primary"
               data-action="home"
             >
-              예매 체험하기
+              열차 예매하기
             </button>
           </div>
         `}
@@ -1290,8 +1290,8 @@ function refundView() {
     return `
       ${heading("승차권 선택 환불")}
       <section class="panel">
-        <p>환불할 수 있는 체험 승차권이 없습니다.</p>
-        <button type="button" class="btn-secondary" data-action="bookings">체험 내역으로</button>
+        <p>환불할 수 있는 승차권이 없습니다.</p>
+        <button type="button" class="btn-secondary" data-action="bookings">예약 내역으로</button>
       </section>
     `;
   }
@@ -1407,13 +1407,13 @@ function helpView() {
     <section class="panel form-stack">
       <details open>
         <summary>
-          <strong>예매 체험은 어떻게 하나요?</strong>
+          <strong>열차 예매는 어떻게 하나요?</strong>
         </summary>
 
         <p class="muted mt-3">
           출발역·도착역·출발일·인원을 선택하고 열차를 검색해주세요.
           원하는 열차와 좌석을 선택한 뒤 예약 정보를 확인하고
-          모의 결제를 완료하면 체험 승차권을 확인할 수 있습니다.
+          모의 결제를 완료하면 승차권을 확인할 수 있습니다.
         </p>
       </details>
 
@@ -1425,7 +1425,7 @@ function helpView() {
         </summary>
 
         <p class="muted mt-3">
-          체험 내역에서 모의 결제가 완료된 예약의 승차권 보기 버튼을 선택해 주세요.
+          예약 내역에서 모의 결제가 완료된 예약의 승차권 보기 버튼을 선택해 주세요.
         </p>
       </details>
 
@@ -1438,7 +1438,7 @@ function helpView() {
 
         <p class="muted mt-3">
           일정 변경은 기존 예약을 취소한 후 다시 예약하는 방식으로
-          진행됩니다. 체험 내역에서 일정 변경을 선택하고,
+          진행됩니다. 예약 내역에서 일정 변경을 선택하고,
           취소 확인 후 새로운 일정을 검색해주세요.
         </p>
       </details>
@@ -1451,7 +1451,7 @@ function helpView() {
         </summary>
 
         <p class="muted mt-3">
-          결제 대기 예약은 체험 내역에서 취소할 수 있습니다.
+          결제 대기 예약은 예약 내역에서 취소할 수 있습니다.
           모의 결제 후에는 출발 전에 환불할 좌석을 선택해 주세요.
         </p>
       </details>
@@ -1512,12 +1512,12 @@ function createReservation() {
   state.selectedSeats = [];
 
   navigate("payment");
-  toast("체험 예약이 생성되었습니다.");
+  toast("예약이 생성되었습니다.");
 }
 
 function refundTickets(booking, selectedKeys) {
   if (!canRefundTickets(booking)) {
-    toast("출발 전에 발권된 체험 승차권만 환불할 수 있습니다.");
+    toast("출발 전에 발권된 승차권만 환불할 수 있습니다.");
     return false;
   }
 
@@ -1541,20 +1541,20 @@ function cancelBooking(id, changeSchedule = false) {
   const booking = state.bookings.find((item) => item.id === id);
   if (!booking || (booking.status !== "pending" && !(changeSchedule && canRefundTickets(booking)))) {
     navigate("bookings");
-    toast("취소할 수 없는 체험 예약입니다.");
+    toast("취소할 수 없는 예약입니다.");
     return;
   }
 
   const message = changeSchedule
-    ? "기존 체험 예약을 취소하고 새 일정을 선택할까요?"
-    : "체험 예약을 취소할까요?";
+    ? "기존 예약을 취소하고 새 일정을 선택할까요?"
+    : "예약을 취소할까요?";
   if (!window.confirm(message)) return;
 
   if (booking.status === "pending") {
     refreshExpiredBookings();
     if (booking.status === "expired") {
       navigate("bookings");
-      toast("체험 예약이 만료되었습니다.");
+      toast("예약이 만료되었습니다.");
       return;
     }
     booking.status = "cancelled";
@@ -1572,11 +1572,11 @@ function cancelBooking(id, changeSchedule = false) {
     state.train = null;
     state.selectedSeats = [];
     navigate("home");
-    toast("체험 예약을 취소했습니다. 새 일정을 검색해 주세요.");
+    toast("예약을 취소했습니다. 새 일정을 검색해 주세요.");
   } else {
     state.bookingFilter = "all";
     navigate("bookings");
-    toast("체험 예약을 취소했습니다.");
+    toast("예약을 취소했습니다.");
   }
 }
 
@@ -1965,7 +1965,7 @@ document.addEventListener("submit", (event) => {
       if (booking?.status === "expired") {
         state.bookingFilter = "all";
         navigate("bookings");
-        toast("결제 기한이 지나 체험 예약이 만료되었습니다.");
+        toast("결제 기한이 지나 예약이 만료되었습니다.");
         return;
       }
       if (!booking || booking.status !== "pending") return;
@@ -1989,7 +1989,7 @@ document.addEventListener("submit", (event) => {
       });
 
       navigate("complete");
-      toast("모의 결제가 완료되어 체험 승차권이 발권되었습니다.");
+      toast("모의 결제가 완료되어 승차권이 발권되었습니다.");
       break;
     }
 
@@ -1997,7 +1997,7 @@ document.addEventListener("submit", (event) => {
       if (!refundTickets(currentBooking(), fields.getAll("seat"))) return;
       state.bookingFilter = "all";
       navigate("bookings");
-      toast("선택한 체험 승차권을 환불했습니다.");
+      toast("선택한 승차권을 환불했습니다.");
       break;
     }
   }

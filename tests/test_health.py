@@ -11,8 +11,8 @@ def test_health_is_process_only():
     assert response.json() == {"status": "ok", "scope": "process"}
 
 
-def test_home_explains_implementation_scope():
+def test_home_renders_booking_navigation():
     response = client.get("/")
     assert response.status_code == 200
-    assert "예매 체험은 예시 열차와 좌석으로 진행" in response.text
-    assert "결제는 모의로 처리됩니다" in response.text
+    assert 'data-action="home">열차 예매</button>' in response.text
+    assert 'data-action="bookings">예약 내역</button>' in response.text
