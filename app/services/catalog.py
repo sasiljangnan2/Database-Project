@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from typing import Any
 
-from sqlalchemy import exists, select
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
@@ -65,17 +65,24 @@ def public_train_types(db: Session, page: int, size: int, keyword: str | None) -
 
 
 def train_has_reservations(db: Session, train_id: int) -> bool:
-    return bool(
-        db.scalar(select(exists().where(Run.train_id == train_id, Reservation.run_id == Run.id)))
+    referenced = (
+        select(Reservation.id)
+        .join(Run, Run.id == Reservation.run_id)
+        .where(Run.train_id == train_id)
+        .limit(1)
+        .with_for_update(read=True)
     )
+    return db.scalar(referenced) is not None
 
 
 def seat_in_tickets(db: Session, seat_id: int) -> bool:
-    return bool(db.scalar(select(exists().where(Ticket.seat_id == seat_id))))
+    query = select(Ticket.id).where(Ticket.seat_id == seat_id).limit(1).with_for_update(read=True)
+    return db.scalar(query) is not None
 
 
 def fare_in_tickets(db: Session, fare_id: int) -> bool:
-    return bool(db.scalar(select(exists().where(Ticket.fare_id == fare_id))))
+    query = select(Ticket.id).where(Ticket.fare_id == fare_id).limit(1).with_for_update(read=True)
+    return db.scalar(query) is not None
 
 
 # ---------- 자원별 규칙 ----------

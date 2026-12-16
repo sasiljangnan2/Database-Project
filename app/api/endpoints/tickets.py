@@ -1,5 +1,23 @@
-"""김준하: 본인 승차권. 타인 승차권은 404로 처리한다. 업무 API는 담당자가 구현한다."""
+from typing import Annotated
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Path
 
-router = APIRouter(prefix="/tickets", tags=["tickets"])
+from app.api.dependencies import CurrentUser, DbSession
+from app.schemas import booking
+from app.schemas.common import Error
+from app.services import reservations
+
+router = APIRouter(
+    prefix="/tickets",
+    tags=["tickets"],
+    responses={code: {"model": Error} for code in (401, 403, 404, 409, 422, 503)},
+)
+
+
+@router.get(
+    "/{ticket_id}",
+    response_model=booking.Ticket,
+    operation_id="get__tickets_ticket_id_",
+)
+def detail(ticket_id: Annotated[int, Path(ge=1)], user: CurrentUser, db: DbSession):
+    return reservations.get_ticket(db, user.id, ticket_id)

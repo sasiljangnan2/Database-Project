@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import Field, field_validator, model_validator
 
@@ -15,7 +15,9 @@ class ReservationCreate(APIModel):
     boarding_run_stop_id: int = Field(ge=1, strict=True)
     alighting_run_stop_id: int = Field(ge=1, strict=True)
     passenger_count: int = Field(ge=1, le=9, strict=True)
-    seat_ids: list[int] = Field(min_length=1, max_length=9)
+    seat_ids: list[Annotated[int, Field(ge=1, strict=True)]] = Field(
+        min_length=1, max_length=9, json_schema_extra={"uniqueItems": True}
+    )
 
     @model_validator(mode="after")
     def validate_selection(self):
@@ -88,7 +90,9 @@ class PaymentCreate(APIModel):
 
 
 class TicketCancel(APIModel):
-    ticket_ids: list[int] = Field(min_length=1)
+    ticket_ids: list[Annotated[int, Field(ge=1, strict=True)]] = Field(
+        min_length=1, json_schema_extra={"uniqueItems": True}
+    )
 
     @field_validator("ticket_ids")
     @classmethod

@@ -30,11 +30,17 @@ def locked_run(db: Session, run_id: int) -> Run | None:
     if run is None:
         return None
     lock_trains(db, run.train_id)
-    return db.get(Run, run_id, populate_existing=True)
+    return db.get(Run, run_id, populate_existing=True, with_for_update=True)
 
 
 def run_has_reservations(db: Session, run_id: int) -> bool:
-    return bool(db.scalar(select(exists().where(Reservation.run_id == run_id))))
+    # 인증 단계에서 시작한 MySQL 스냅샷 이후에 커밋된 예약도 확인한다.
+    return (
+        db.scalar(
+            select(Reservation.id).where(Reservation.run_id == run_id).limit(1).with_for_update()
+        )
+        is not None
+    )
 
 
 def route_has_runs(db: Session, route_id: int) -> bool:
@@ -130,7 +136,7 @@ def run_patch(db: Session, run_id: int, payload: schemas.RunPatch) -> schemas.Ru
         if current is None:
             raise crud.not_found("운행을 찾을 수 없습니다.")
         lock_trains(db, current.train_id, changes.get("train_id", current.train_id))
-        run = db.get(Run, run_id, populate_existing=True)
+        run = db.get(Run, run_id, populate_existing=True, with_for_update=True)
         if run.status == "CANCELLED":
             raise crud.invalid_state("취소된 운행은 수정할 수 없습니다.")
         protected = [
