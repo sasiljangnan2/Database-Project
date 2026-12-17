@@ -1,41 +1,10 @@
-"""Disposable MySQL checks for the supplied ERD. No business services are implemented yet."""
-
-import os
-from pathlib import Path
+"""Disposable MySQL checks for the supplied ERD."""
 
 import pytest
-from pymysql.constants import CLIENT
-from sqlalchemy import create_engine, inspect
-from sqlalchemy.engine import make_url
+from sqlalchemy import inspect
 from sqlalchemy.exc import IntegrityError
 
-import app.models  # noqa: F401
 from app.db.base import Base
-
-ROOT = Path(__file__).resolve().parents[1]
-
-
-@pytest.fixture(scope="module")
-def mysql_engine():
-    dsn = os.getenv("TEST_DATABASE_URL")
-    if not dsn:
-        pytest.skip("TEST_DATABASE_URL is required for disposable MySQL checks")
-    url = make_url(dsn)
-    if url.drivername != "mysql+pymysql" or not (url.database or "").endswith("_test"):
-        pytest.fail("Use mysql+pymysql and a dedicated empty database ending in _test")
-    engine = create_engine(url, connect_args={"client_flag": CLIENT.MULTI_STATEMENTS})
-    try:
-        if inspect(engine).get_table_names():
-            pytest.fail("Test database must be empty; existing tables will not be removed")
-        with engine.begin() as connection:
-            for filename in ("001_schema.sql", "002_seed.sql"):
-                with connection.connection.driver_connection.cursor() as cursor:
-                    cursor.execute((ROOT / "db" / filename).read_text(encoding="utf-8"))
-                    while cursor.nextset():
-                        pass
-        yield engine
-    finally:
-        engine.dispose()
 
 
 @pytest.fixture
@@ -81,7 +50,10 @@ def claim(db, ticket_id, segment):
 def test_adjacent_segments_can_use_the_same_seat(db):
     claim(db, make_ticket(db, 5011, 5012), 1)
     claim(db, make_ticket(db, 5012, 5013), 2)
-    assert db.exec_driver_sql("SELECT COUNT(*) FROM seat_occupancies").scalar_one() == 2
+    assert (
+        db.exec_driver_sql("SELECT COUNT(*) FROM seat_occupancies WHERE run_id=501").scalar_one()
+        == 2
+    )
 
 
 def test_overlap_rejected_without_replacing_the_owner(db):

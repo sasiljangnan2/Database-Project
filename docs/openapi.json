@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "기차 예약 시스템 — 예정 API 계약",
+    "title": "기차 예약 시스템 API",
     "version": "0.2.0",
-    "description": "16개 테이블 기준 계약 62개. 구현 48개: health, 회원·인증, 기준정보·운행 검색·관리(김용우). 예약·결제·환불·탑승·운행취소·운영조회는 담당자별 개발 예정."
+    "description": "16개 테이블을 사용하는 기차 예약 시스템의 62개 API 작업."
   },
   "servers": [
     {
@@ -998,7 +998,7 @@
         "tags": [
           "reservations"
         ],
-        "description": "아직 구현되지 않은 예정 계약. 본인 리소스 접근만 허용.",
+        "description": "여러 좌석 예약. 로그인한 회원 본인의 데이터만 처리한다.",
         "security": [
           {
             "BearerAuth": []
@@ -1077,7 +1077,7 @@
             }
           }
         },
-        "x-implementation-status": "planned",
+        "x-implementation-status": "implemented",
         "x-required-role": "MEMBER",
         "requestBody": {
           "required": true,
@@ -1096,7 +1096,7 @@
         "tags": [
           "reservations"
         ],
-        "description": "아직 구현되지 않은 예정 계약. 본인 리소스 접근만 허용.",
+        "description": "본인 예약 목록. 로그인한 회원 본인의 데이터만 처리한다.",
         "security": [
           {
             "BearerAuth": []
@@ -1240,7 +1240,7 @@
             }
           }
         },
-        "x-implementation-status": "planned",
+        "x-implementation-status": "implemented",
         "x-required-role": "MEMBER"
       }
     },
@@ -1251,7 +1251,7 @@
         "tags": [
           "reservations"
         ],
-        "description": "아직 구현되지 않은 예정 계약. 본인 리소스 접근만 허용.",
+        "description": "예약·승차권·결제·환불 상세. 로그인한 회원 본인의 데이터만 처리한다.",
         "security": [
           {
             "BearerAuth": []
@@ -1340,7 +1340,7 @@
             }
           }
         },
-        "x-implementation-status": "planned",
+        "x-implementation-status": "implemented",
         "x-required-role": "MEMBER"
       }
     },
@@ -1351,7 +1351,7 @@
         "tags": [
           "reservations"
         ],
-        "description": "아직 구현되지 않은 예정 계약. 본인 리소스 접근만 허용.",
+        "description": "미결제 예약 전체 취소. 로그인한 회원 본인의 데이터만 처리한다.",
         "security": [
           {
             "BearerAuth": []
@@ -1440,7 +1440,7 @@
             }
           }
         },
-        "x-implementation-status": "planned",
+        "x-implementation-status": "implemented",
         "x-required-role": "MEMBER"
       }
     },
@@ -1451,7 +1451,7 @@
         "tags": [
           "reservations"
         ],
-        "description": "아직 구현되지 않은 예정 계약. 본인 리소스 접근만 허용.",
+        "description": "시연 결제 및 발권. 로그인한 회원 본인의 데이터만 처리한다.",
         "security": [
           {
             "BearerAuth": []
@@ -1561,7 +1561,7 @@
             }
           }
         },
-        "x-implementation-status": "planned",
+        "x-implementation-status": "implemented",
         "x-required-role": "MEMBER",
         "requestBody": {
           "required": true,
@@ -1582,7 +1582,7 @@
         "tags": [
           "tickets"
         ],
-        "description": "아직 구현되지 않은 예정 계약. 본인 리소스 접근만 허용.",
+        "description": "본인 승차권 조회. 로그인한 회원 본인의 데이터만 처리한다.",
         "security": [
           {
             "BearerAuth": []
@@ -1671,7 +1671,7 @@
             }
           }
         },
-        "x-implementation-status": "planned",
+        "x-implementation-status": "implemented",
         "x-required-role": "MEMBER"
       }
     },
@@ -1682,7 +1682,7 @@
         "tags": [
           "reservations"
         ],
-        "description": "아직 구현되지 않은 예정 계약. 본인 리소스 접근만 허용.",
+        "description": "발권 승차권 선택 취소·환불 접수. 로그인한 회원 본인의 데이터만 처리한다.",
         "security": [
           {
             "BearerAuth": []
@@ -1771,7 +1771,7 @@
             }
           }
         },
-        "x-implementation-status": "planned",
+        "x-implementation-status": "implemented",
         "x-required-role": "MEMBER",
         "requestBody": {
           "required": true,
@@ -1792,7 +1792,7 @@
         "tags": [
           "refunds"
         ],
-        "description": "아직 구현되지 않은 예정 계약. 본인 리소스 접근만 허용.",
+        "description": "본인 환불 목록. 로그인한 회원 본인의 데이터만 처리한다.",
         "security": [
           {
             "BearerAuth": []
@@ -1921,7 +1921,7 @@
             }
           }
         },
-        "x-implementation-status": "planned",
+        "x-implementation-status": "implemented",
         "x-required-role": "MEMBER"
       }
     },
@@ -1932,7 +1932,7 @@
         "tags": [
           "refunds"
         ],
-        "description": "아직 구현되지 않은 예정 계약. 본인 리소스 접근만 허용.",
+        "description": "본인 환불 처리 상태. 로그인한 회원 본인의 데이터만 처리한다.",
         "security": [
           {
             "BearerAuth": []
@@ -2021,7 +2021,7 @@
             }
           }
         },
-        "x-implementation-status": "planned",
+        "x-implementation-status": "implemented",
         "x-required-role": "MEMBER"
       }
     },
@@ -5502,7 +5502,7 @@
         "tags": [
           "admin"
         ],
-        "description": "관리자 전용. 아직 구현되지 않은 예정 계약.",
+        "description": "운행 취소 및 환불 접수. 관리자 권한이 필요하다.",
         "security": [
           {
             "BearerAuth": []
@@ -5591,7 +5591,7 @@
             }
           }
         },
-        "x-implementation-status": "planned",
+        "x-implementation-status": "implemented",
         "x-required-role": "ADMIN"
       }
     },
@@ -5861,7 +5861,7 @@
         "tags": [
           "admin"
         ],
-        "description": "관리자 전용. 아직 구현되지 않은 예정 계약.",
+        "description": "예약·발권·결제·환불 운영 조회. 관리자 권한이 필요하다.",
         "security": [
           {
             "BearerAuth": []
@@ -6017,7 +6017,7 @@
             }
           }
         },
-        "x-implementation-status": "planned",
+        "x-implementation-status": "implemented",
         "x-required-role": "ADMIN"
       }
     },
@@ -6028,7 +6028,7 @@
         "tags": [
           "admin"
         ],
-        "description": "관리자 전용. 아직 구현되지 않은 예정 계약.",
+        "description": "환불 현황. 관리자 권한이 필요하다.",
         "security": [
           {
             "BearerAuth": []
@@ -6170,7 +6170,7 @@
             }
           }
         },
-        "x-implementation-status": "planned",
+        "x-implementation-status": "implemented",
         "x-required-role": "ADMIN"
       }
     },
@@ -6181,7 +6181,7 @@
         "tags": [
           "admin"
         ],
-        "description": "관리자 전용. 아직 구현되지 않은 예정 계약.",
+        "description": "대기 환불 처리 또는 실패 환불 재시도. 관리자 권한이 필요하다.",
         "security": [
           {
             "BearerAuth": []
@@ -6270,7 +6270,7 @@
             }
           }
         },
-        "x-implementation-status": "planned",
+        "x-implementation-status": "implemented",
         "x-required-role": "ADMIN",
         "requestBody": {
           "required": true,
@@ -6291,7 +6291,7 @@
         "tags": [
           "admin"
         ],
-        "description": "관리자 전용. 아직 구현되지 않은 예정 계약.",
+        "description": "탑승 확인. 관리자 권한이 필요하다.",
         "security": [
           {
             "BearerAuth": []
@@ -6380,7 +6380,7 @@
             }
           }
         },
-        "x-implementation-status": "planned",
+        "x-implementation-status": "implemented",
         "x-required-role": "ADMIN"
       }
     },

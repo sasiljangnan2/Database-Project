@@ -99,9 +99,12 @@ def page_of(
     where: tuple[Any, ...] = (),
 ) -> Page:
     total = db.scalar(select(func.count()).select_from(model).where(*where)) or 0
-    rows = db.scalars(
-        select(model).where(*where).order_by(*order).limit(size).offset((page - 1) * size)
-    ).all()
+    offset = (page - 1) * size
+    rows = (
+        db.scalars(select(model).where(*where).order_by(*order).limit(size).offset(offset)).all()
+        if offset < total
+        else []
+    )
     return Page[schema](
         items=[schema.model_validate(row) for row in rows], page=page, size=size, total=total
     )

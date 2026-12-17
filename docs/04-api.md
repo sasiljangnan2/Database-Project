@@ -1,6 +1,6 @@
 # API 명세
 
-Base URL: /api/v1. health, 회원·인증, 기준정보·운행 검색·관리 48개는 구현했고 나머지 14개(예약·결제·환불·탑승·운행취소·운영조회)는 예정 계약이다.
+Base URL은 `/api/v1`이다. 회원·운행부터 예약·결제·탑승과 관리까지 총 62개 작업을 제공한다.
 구현 여부는 OpenAPI의 x-implementation-status와 아래 표를 기준으로 확인한다.
 정확한 속성·필수값·enum·응답 스키마는 [openapi.json](openapi.json)의 components/schemas를 기준으로 한다.
 아래 경로에는 /api/v1을 붙인다. JSON은 snake_case, ID는 양의 정수, 시간은 시간대 포함 ISO 8601이다.
@@ -30,15 +30,15 @@ PATCH는 최소 한 속성이 필요하고 알 수 없는 필드와 빈 객체�
 | GET | /train-types | PUBLIC | 열차종류 코드·종류명 목록 | — | 200 | 구현 |
 | GET | /runs | MEMBER | 직통 운행 검색 | — | 200 | 구현 |
 | GET | /runs/{run_id}/seats | MEMBER | 선택 구간 좌석 조회 | — | 200 | 구현 |
-| POST | /reservations | MEMBER | 여러 좌석 예약 | ReservationCreate | 201 | 예정 |
-| GET | /reservations | MEMBER | 본인 예약 목록 | — | 200 | 예정 |
-| GET | /reservations/{reservation_id} | MEMBER | 예약·승차권·결제·환불 상세 | — | 200 | 예정 |
-| POST | /reservations/{reservation_id}/cancel | MEMBER | 미결제 예약 전체 취소 | — | 200 | 예정 |
-| POST | /reservations/{reservation_id}/payments | MEMBER | 시연 결제 및 발권 | PaymentCreate | 201 | 예정 |
-| GET | /tickets/{ticket_id} | MEMBER | 본인 승차권 조회 | — | 200 | 예정 |
-| POST | /reservations/{reservation_id}/ticket-cancellations | MEMBER | 발권 승차권 선택 취소·환불 접수 | TicketCancel | 200 | 예정 |
-| GET | /refunds | MEMBER | 본인 환불 목록 | — | 200 | 예정 |
-| GET | /refunds/{refund_id} | MEMBER | 본인 환불 처리 상태 | — | 200 | 예정 |
+| POST | /reservations | MEMBER | 여러 좌석 예약 | ReservationCreate | 201 | 구현 |
+| GET | /reservations | MEMBER | 본인 예약 목록 | — | 200 | 구현 |
+| GET | /reservations/{reservation_id} | MEMBER | 예약·승차권·결제·환불 상세 | — | 200 | 구현 |
+| POST | /reservations/{reservation_id}/cancel | MEMBER | 미결제 예약 전체 취소 | — | 200 | 구현 |
+| POST | /reservations/{reservation_id}/payments | MEMBER | 시연 결제 및 발권 | PaymentCreate | 201 | 구현 |
+| GET | /tickets/{ticket_id} | MEMBER | 본인 승차권 조회 | — | 200 | 구현 |
+| POST | /reservations/{reservation_id}/ticket-cancellations | MEMBER | 발권 승차권 선택 취소·환불 접수 | TicketCancel | 200 | 구현 |
+| GET | /refunds | MEMBER | 본인 환불 목록 | — | 200 | 구현 |
+| GET | /refunds/{refund_id} | MEMBER | 본인 환불 처리 상태 | — | 200 | 구현 |
 | GET | /admin/stations | ADMIN | 관리 stations 목록 | — | 200 | 구현 |
 | POST | /admin/stations | ADMIN | 관리 stations 등록 | StationCreate | 201 | 구현 |
 | PATCH | /admin/stations/{id} | ADMIN | 관리 stations 수정 | StationPatch | 200 | 구현 |
@@ -74,13 +74,13 @@ PATCH는 최소 한 속성이 필요하고 알 수 없는 필드와 빈 객체�
 | POST | /admin/fares | ADMIN | 관리 fares 등록 | FareCreate | 201 | 구현 |
 | PATCH | /admin/fares/{id} | ADMIN | 관리 fares 수정 | FarePatch | 200 | 구현 |
 | DELETE | /admin/fares/{id} | ADMIN | 미참조 fares 삭제 | — | 200 | 구현 |
-| POST | /admin/runs/{run_id}/cancel | ADMIN | 운행 취소 및 환불 접수 | — | 200 | 예정 |
+| POST | /admin/runs/{run_id}/cancel | ADMIN | 운행 취소 및 환불 접수 | — | 200 | 구현 |
 | GET | /admin/users | ADMIN | 회원 목록 | — | 200 | 구현 |
 | PATCH | /admin/users/{user_id} | ADMIN | 회원 활성 여부 변경 | AdminUserPatch | 200 | 구현 |
-| GET | /admin/reservations | ADMIN | 예약·발권·결제·환불 운영 조회 | — | 200 | 예정 |
-| GET | /admin/refunds | ADMIN | 환불 현황 | — | 200 | 예정 |
-| POST | /admin/refunds/{refund_id}/process | ADMIN | 대기 환불 처리 또는 실패 환불 재시도 | RefundProcess | 200 | 예정 |
-| POST | /admin/tickets/{ticket_id}/boarding | ADMIN | 탑승 확인 | — | 201 | 예정 |
+| GET | /admin/reservations | ADMIN | 예약·발권·결제·환불 운영 조회 | — | 200 | 구현 |
+| GET | /admin/refunds | ADMIN | 환불 현황 | — | 200 | 구현 |
+| POST | /admin/refunds/{refund_id}/process | ADMIN | 대기 환불 처리 또는 실패 환불 재시도 | RefundProcess | 200 | 구현 |
+| POST | /admin/tickets/{ticket_id}/boarding | ADMIN | 탑승 확인 | — | 201 | 구현 |
 
 결제 실패 시에도 정상 시연 처리 결과이므로 201 Payment(status=FAILED)를 반환한다.
 멱등 재전송은 200이며 새로운 결제·발권을 만들지 않는다.
@@ -105,7 +105,6 @@ DELETE는 미참조 데이터에만 허용한다. 참조가 있으면 409 RESOUR
 
 예: 열차종류 등록은 `{"code":"EXPRESS","name":"급행"}`,
 열차 등록은 `{"identifier":"TRAIN-010","train_type_code":"EXPRESS","is_active":true}`다.
-전체 계약은 OpenAPI 버전 0.2.0의 62개 작업이다. 이 중 48개(health, 회원·인증, 기준정보, 운행 검색·좌석 조회, 운행 편성·운임·회원 관리)를 구현했다.
 샘플 응답과 실제 구현 여부는 별개다. [sample-catalog.json](sample-catalog.json)의 가상 데이터를 성공 기록으로 간주하지 않는다.
 
 ## 핵심 요청 예시
